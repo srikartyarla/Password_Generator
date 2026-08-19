@@ -12,7 +12,7 @@ function App() {
   {
     let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
     let s1 = "0123456789"
-    let s2 = "!@#$%&*"
+    let s2 = "!@#$%&*()_+-=[]|,./?><"
     if (numberAllow)
       str += s1;
     if (charAllow)
