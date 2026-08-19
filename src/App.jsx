@@ -1,36 +1,30 @@
-import { useEffect, useState } from 'react'
-import './App.css'
+import { useEffect, useState, useCallback,useRef } from "react";
+import "./App.css";
 
 function App() {
-  const [password, setPassword] = useState('')
-  const [length, setLength] = useState(8)
-  const [numberAllow, setNumberAllow] = useState(false)
-  const [charAllow, setCharAllow] = useState(false)
-  const generatePassword = () => {   
-  }
-  function genpassword()
-  {
-    let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-    let s1 = "0123456789"
-    let s2 = "!@#$%&*()_+-=[]|,./?><"
-    if (numberAllow)
-      str += s1;
-    if (charAllow)
-      str += s2;
-    let pass=""
-    for (let i = 0; i < length; i++)
-    {
-      const index = Math.floor(Math.random() * str.length)
+  const [password, setPassword] = useState("");
+  const [length, setLength] = useState(8);
+  const [numberAllow, setNumberAllow] = useState(false);
+  const [charAllow, setCharAllow] = useState(false);
+  const generatePassword = () => { };
+  const passwordref = useRef(null);
+  const genpassword = useCallback(() => {
+    let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    let s1 = "0123456789";
+    let s2 = "!@#$%&*()_+-=[]|,./?><";
+    if (numberAllow) str += s1;
+    if (charAllow) str += s2;
+    let pass = "";
+    for (let i = 0; i < length; i++) {
+      const index = Math.floor(Math.random() * str.length);
       pass += str[index];
     }
-    setPassword(pass)
-    console.log(password);
-  }
-  useEffect(
-    () => {
-      genpassword()
-    },[length,numberAllow,charAllow]
-  )
+    setPassword(pass);
+    console.log(pass);
+  }, [length, numberAllow, charAllow]);
+  useEffect(() => {
+    genpassword();
+  }, [length, numberAllow, charAllow]);
   return (
     <div className="flex mx-auto items-center flex-col h-screen bg-gray-900">
       <h1 className="text-white rounded-2xl text-3xl font-bold p-2 mt-4 mb-4">
@@ -46,12 +40,14 @@ function App() {
             className="bg-white rounded-l-sm outline-1 py-0.75 flex-1 placeholder:text-center px-4"
             placeholder="Password"
             readOnly
+            ref={passwordref}
           />
           <button
             className="text-sm bg-emerald-900 outline-1 py-1 px-4 rounded-r-sm text-white"
             onClick={() => {
               navigator.clipboard.writeText(password);
-              alert("Copied!");
+              passwordref.current.select();
+              // alert("Copied!");
             }}
           >
             Copy
@@ -60,7 +56,7 @@ function App() {
         <div className="flex items-center justify-end gap-x-1 ">
           <input
             className="cursor-pointer"
-            defaultValue={length}
+            value={length}
             type="range"
             min="6"
             max="20"
@@ -80,7 +76,6 @@ function App() {
             checked={numberAllow}
             onChange={(e) => setNumberAllow(e.target.checked)}
             id="number"
-            
           />
           <label htmlFor="number" className="text-white">
             Numbers
@@ -103,4 +98,4 @@ function App() {
   );
 }
 
-export default App
+export default App;
