@@ -6,7 +6,6 @@ function App() {
   const [length, setLength] = useState(8);
   const [numberAllow, setNumberAllow] = useState(false);
   const [charAllow, setCharAllow] = useState(false);
-  const generatePassword = () => { };
   const passwordref = useRef(null);
   const genpassword = useCallback(() => {
     let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
